@@ -515,4 +515,17 @@ dev.off()
  axis(side=1,at=c(1:4,6:9,11:14,16:19),labels=rep(c(2,4,6,8),4),cex.axis=.5)
  
  
+#########
+library(lme4)
+b = bur_
+b$time = as.numeric(substr(b$timepoint,nchar(b$timepoint),nchar(b$timepoint)))
+
+model = glm(b$burden ~ b$replicate + b$time)
+summary(model) # Show estimates
+print(confint(model)) # Show CI95%
+
+# with mixed effects
+model_full <- lmer(burden ~ time + (1 | replicate), data = b, REML = FALSE)
+model_null <- lmer(burden ~ 1 + (1 | replicate), data = b, REML = FALSE)
+anova(model_null, model_full)
 
